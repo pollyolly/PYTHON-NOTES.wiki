@@ -103,3 +103,144 @@ breed.dog() #Output: That Black dog is a Female.
 breed.set_color("Brown") #Set color to Brown
 breed.cat() #Output: That Brown cat is a Female.
 ```
+### Typing
+```python
+#use_detail.py
+import mock_details #Import mock_details.py
+
+print(mock_details.got_details('doe',[20,67,70])) #True
+
+#mock_details.py
+def got_details(name: str, age: [int]) -> bool: #Data types str, int and bool
+    if(name == 'doe' and age[1] > 18):
+        return True #Booleans should be capital True and False
+    return False
+```
+### Lambda Function
+*args and **kwargs
+```python
+def test_func(*args, **kwargs):
+    print("Positional arguments:", args)
+    print("Keyword arguments:", kwargs)
+test_func(1, 2, 3, a=4, b=5)
+#Output:
+#Positional arguments: (1, 2, 3)
+#Keyword arguments: {'a': 4, 'b': 5}
+```
+```python
+def test_arg(val1, *args): #We add * to args to make the variable iterable
+    print("First argument :", val1) #Print the first argument
+    for arg in args:       #Here we iterate the args
+        print("Argument *args :", arg)
+test_arg('This', 'is', 'a', 'test') #Values we will iterate
+#Output:
+#First argument : This
+#Argument *args : is
+#Argument *args : a
+#Argument *args : test
+```
+```python
+def test_kwargs(**kwargs): #We add ** to kwargs make the variable iterable 
+    for k, val in kwargs.items():
+        print(k, val) #We print the key and value
+test_kwargs(a=1, b=2, c=3) #We provide name to a variable
+#Output:
+#a 1
+#b 2
+#c 3
+```
+### filter and map
+```python
+#Filter
+def even_func(n):
+    return n % 2 == 0
+a = [1, 2, 3, 4, 5, 6]
+b = filter(even_func, a) #Shorter version: filter(lambda x: x % 2 == 0, a)
+# Convert filter object to a list
+print(list(b)) #Converting to list
+#Output: [2, 4, 6]
+```
+```python
+#Map
+a = [1, 2, 3, 4, 5, 6]
+# Multiply the numbers by 2
+c = map(lambda x: x * 2, a)
+print(list(c)) #Converting to list
+#Output: [2, 4, 6, 8, 10, 12]
+```
+### Loops
+For Loop
+```python
+li = ["THIS", "IS", "TEST"]
+li.append('This is appended')
+for i in li:
+    print(i)
+#Output:
+#THIS
+#IS
+#TEST
+#This is appended
+
+set1 = {1, 2, 3, 4}
+for i in set1:
+    print(i)
+#Output:
+#1
+#2
+#3
+#4
+tup = ("this", "is", "test")
+for i in tup:
+    print(i)
+#Output:
+#this
+#is
+#test    
+s = "KISS"
+for i in s:
+    print(i)
+#Output:
+#K
+#I
+#S
+#S
+d = dict({'x':123, 'y':354})
+for i in d:
+    print("%s  %d" % (i, d[i]))
+#Output:
+#x  123
+#y  354
+```
+```python
+for letter in 'thisistestz':
+    print('Current Letter :', letter)
+    if letter == 'z':
+        break
+#Output:
+#Current Letter : t
+#Current Letter : h
+#Current Letter : i
+#Current Letter : s
+#Current Letter : i
+#Current Letter : s
+#Current Letter : t
+#Current Letter : e
+#Current Letter : s
+#Current Letter : t
+#Current Letter : z
+
+for letter in 'thisistest':
+    pass
+print('Last Letter :', letter)
+#Output: Last Letter: t
+
+for i in range(1, 5):
+    for j in range(i):
+        print(i, end='_')
+    print() #new line
+#Output:
+#1_
+#2_2_
+#3_3_3_
+#4_4_4_4_
+```
